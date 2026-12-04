@@ -9,3 +9,6 @@
 
 /* Keep the players themselves as the release headings. */
 .recordings-grid{gap:28px 4%}.recording{border-top:0;padding-top:0}.recording iframe.spotify-player{margin:0 0 6px;max-width:none}.recording .apple-link{border:0;padding:4px 0;font-size:12px}.recording .apple-link:hover{color:var(--fg)}@media(max-width:700px){.recordings-grid{gap:24px}}
+
+/* Restore restrained editorial separation between releases. */
+.recordings-grid{gap:32px 4%}.recording{border-top:1px solid var(--line);padding-top:15px}.recording h3{font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.035em;line-height:1.25;margin:0 0 14px;min-height:0;flex:1}.recording iframe.spotify-player{flex-shrink:0}.recording .apple-link{flex-shrink:0}@media(max-width:700px){.recordings-grid{gap:26px}.recording h3{flex:initial}}
