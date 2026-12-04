@@ -10,7 +10,5 @@
 /* Keep the players themselves as the release headings. */
 .recordings-grid{gap:28px 4%}.recording{border-top:0;padding-top:0}.recording iframe.spotify-player{margin:0 0 6px;max-width:none}.recording .apple-link{border:0;padding:4px 0;font-size:12px}.recording .apple-link:hover{color:var(--fg)}@media(max-width:700px){.recordings-grid{gap:24px}}
 
-/* Restore restrained editorial separation between releases. */
-.recordings-grid{gap:32px 4%}.recording{border-top:1px solid var(--line);padding-top:15px}.recording h3{font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.035em;line-height:1.25;margin:0 0 14px;min-height:0;flex:1}.recording iframe.spotify-player{flex-shrink:0}.recording .apple-link{flex-shrink:0}@media(max-width:700px){.recordings-grid{gap:26px}.recording h3{flex:initial}}
-
-.recording .release-index{display:block;margin:0 0 8px;line-height:1.3;font-size:10px;letter-spacing:.12em}
+/* Restore the original recording spacing and shared editorial labels. */
+.recordings-grid{gap:48px 5%}.recording{border-top:1px solid var(--line);padding-top:22px}.recording h3{font-size:clamp(20px,2.1vw,28px);font-weight:500;letter-spacing:-.035em;line-height:1.2;margin:10px 0 12px;min-height:2.4em}.recording iframe.spotify-player{flex-shrink:0;margin:8px 0 12px;max-width:660px}.recording .apple-link{flex-shrink:0}.recording .release-index{display:block;margin:0;line-height:1.5}@media(max-width:700px){.recordings-grid{gap:34px}.recording h3{min-height:0}}
