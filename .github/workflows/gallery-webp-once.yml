@@ -1,0 +1,36 @@
+name: Stage gallery WebP copies
+on:
+  push:
+    branches: [gallery-webp-staging]
+    paths: [.github/workflows/gallery-webp-once.yml]
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Convert original artwork
+        run: |
+          python -m pip install Pillow==12.3.0
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          gallery = Path("assets/artwork/gallery")
+          originals = sorted(gallery.glob("*.png"))
+          assert len(originals) == 5
+          for p in originals:
+              out = p.with_suffix(".webp")
+              im = Image.open(p).convert("RGB")
+              im.save(out, "WEBP", quality=88, method=6)
+              assert Image.open(out).size == im.size
+              assert out.stat().st_size < p.stat().st_size
+          PY
+      - name: Commit only optimized copies to staging
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets/artwork/gallery/*.webp
+          git commit -m "Generate high-quality full-resolution gallery WebP copies"
+          git push origin HEAD:refs/heads/gallery-webp-staging
