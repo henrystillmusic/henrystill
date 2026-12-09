@@ -8,11 +8,11 @@
   // Local inventory: no external API request on page load.
   // Update this list whenever artwork is added to or removed from the gallery.
   const inventory = [
-  "assets/artwork/gallery/Beyond%20Impermanence.png",
-  "assets/artwork/gallery/Fragments%20of%20Time.png",
-  "assets/artwork/gallery/Stairway%20Inside%20the%20Unknown%20I.png",
-  "assets/artwork/gallery/Stairway%20Inside%20the%20Unknown%20II.png",
-  "assets/artwork/gallery/The%20Architecture%20of%20Silence.png"
+  "assets/artwork/gallery/Beyond%20Impermanence.webp",
+  "assets/artwork/gallery/Fragments%20of%20Time.webp",
+  "assets/artwork/gallery/Stairway%20Inside%20the%20Unknown%20I.webp",
+  "assets/artwork/gallery/Stairway%20Inside%20the%20Unknown%20II.webp",
+  "assets/artwork/gallery/The%20Architecture%20of%20Silence.webp"
 ];
   const initial = original.getAttribute("src");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
